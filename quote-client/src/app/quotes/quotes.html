@@ -1,0 +1,26 @@
+<div class="main-container">
+  <h1>My Quotes Manager</h1>
+
+  <div class="input-card">
+    <input [(ngModel)]="newQuote.text" placeholder="Type a quote..." class="input-field" />
+    <input [(ngModel)]="newQuote.author" placeholder="Who said it?" class="input-field" />
+    <button (click)="saveQuote()" class="btn-save">Save Quote</button>
+  </div>
+
+  <hr />
+
+  <div class="quotes-list">
+    <div *ngIf="quotes.length === 0" class="no-quotes">
+      <p>No quotes yet. Add one above!</p>
+    </div>
+
+    <div *ngFor="let quote of quotes" class="quote-card">
+      <div class="quote-text">
+        <h3>"{{ quote.text }}"</h3>
+        <p>- {{ quote.author }}</p>
+      </div>
+      
+      <button (click)="deleteQuote(quote.id)" class="btn-delete">Delete</button>
+    </div>
+  </div>
+</div>

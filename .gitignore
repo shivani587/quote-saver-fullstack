@@ -1,0 +1,4 @@
+backend/target/
+quote-client/node_modules/
+quote-client/.angular/
+.vscode/
